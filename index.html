@@ -4,863 +4,820 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Den Officielle Tøjinspektion™</title>
-
-<!-- Open Graph / Messenger -->
-<meta property="og:type" content="website">
-<meta property="og:locale" content="da_DK">
-<meta property="og:title" content="Den Officielle Tøjinspektion™">
-<meta property="og:description" content="Jeg skal bruge dine mål. Stil ikke spørgsmål.">
-<meta property="og:image" content="https://lykkestrup.dk/9EB3EC5F-A511-4E6C-9FB1-82B66E9BF92D.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://lykkestrup.dk/">
-
-<!-- Almindelig beskrivelse -->
-<meta name="description" content="Den Officielle Tøjinspektion. Indsend dine hemmelige mål her.">
+<title>Den Store Julefrokostundersøgelse</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
 :root {
-  --bg: #f6f3eb;
-  --ink: #25251f;
-  --muted: #77776d;
-  --accent: #e8fa77;
-  --pink: #ffb9ce;
-  --border: #deddd3;
+  --wine: #641e2c;
+  --wine-dark: #39131d;
+  --gold: #c9a45b;
+  --gold-light: #e6cb8d;
+  --cream: #f5eddf;
+  --brown: #30221d;
+  --muted: #8c796d;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
+  background: #241a18;
+  color: var(--brown);
   font-family: 'DM Sans', sans-serif;
+  padding: 28px 16px 50px;
+}
+
+.page {
+  max-width: 720px;
+  margin: auto;
+  background: var(--cream);
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 15px 60px rgba(0,0,0,.4);
+}
+
+/* HEADER */
+
+.header {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,.025) 0px,
+      rgba(255,255,255,.025) 2px,
+      transparent 2px,
+      transparent 8px
+    ),
+    var(--wine-dark);
+  color: var(--cream);
+  text-align: center;
+  padding: 43px 25px 38px;
+  position: relative;
+  border-bottom: 4px solid var(--gold);
+}
+
+.header::before,
+.header::after {
+  content: "✦";
+  color: var(--gold);
+  font-size: 24px;
+  position: absolute;
+  top: 20px;
+}
+
+.header::before { left: 25px; }
+.header::after { right: 25px; }
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 7vw, 48px);
+  line-height: 1.1;
+  margin: 18px 0 12px;
+  color: #f9f0e2;
+}
+
+.header p {
+  color: #ddc9ae;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 440px;
+  margin: auto;
+}
+
+.header .divider {
+  width: 65px;
+  height: 2px;
+  background: var(--gold);
+  margin: 22px auto 0;
+}
+
+/* CONTENT */
+
+.content {
+  padding: 30px 32px 38px;
+}
+
+.intro {
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #6f5c50;
+  margin-bottom: 30px;
+}
+
+.section {
+  margin-bottom: 30px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.section-number {
+  background: var(--wine);
+  color: var(--gold-light);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  margin: 0;
+  color: var(--wine-dark);
+}
+
+.description {
+  color: #79695e;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: -5px 0 16px;
+}
+
+label.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 9px;
+  color: var(--wine);
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d5c6b3;
+  background: #fffaf1;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: .2s;
+}
+
+input[type="text"]:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,164,91,.15);
+}
+
+/* OPTIONS */
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  background: #fffaf1;
+  border: 1px solid #e1d4c3;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: .2s;
+  font-size: 14px;
   line-height: 1.5;
 }
 
-header {
-  padding: 12px 20px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
+.option:hover {
+  border-color: var(--gold);
+  background: #fff5e3;
 }
 
-.stamp {
-  background: var(--ink);
-  color: white;
-  padding: 5px 10px;
-  transform: rotate(3deg);
+.option:has(input:checked) {
+  border-color: var(--wine);
+  background: #f4e5df;
 }
 
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 42px 20px 90px;
+.option input {
+  accent-color: var(--wine);
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  flex-shrink: 0;
+  cursor: pointer;
 }
 
-.eyebrow {
-  display: inline-block;
-  background: var(--accent);
-  border: 1px solid var(--ink);
-  padding: 6px 12px;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  transform: rotate(-2deg);
-}
-
-h1, h2, h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  letter-spacing: -1.5px;
-}
-
-h1 {
-  font-size: clamp(44px, 10vw, 76px);
-  line-height: .98;
-  margin: 25px 0;
-}
-
-h1 span { color: #a29d8f; }
-
-.intro {
-  font-size: 16px;
-  max-width: 470px;
-}
-
-.hero-art {
-  background: var(--pink);
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  padding: 35px 20px;
-  text-align: center;
-  margin: 30px 0;
-  position: relative;
-  box-shadow: 5px 5px 0 var(--ink);
-}
-
-.hero-art .big-text {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(30px, 8vw, 52px);
-  font-weight: 700;
-  letter-spacing: -2px;
-  line-height: 1;
-  transform: rotate(-3deg);
-}
-
-.hero-art small {
+.option strong {
   display: block;
+  color: var(--wine-dark);
+}
+
+.option small {
+  display: block;
+  color: #89786b;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+/* SMØRREBRØD */
+
+.menu-intro {
+  background: var(--wine-dark);
+  color: var(--cream);
+  padding: 19px;
+  border-radius: 4px;
+  margin-bottom: 17px;
+}
+
+.menu-intro strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  color: var(--gold-light);
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.menu-intro p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+  color: #e1d1c1;
+}
+
+.menu-category {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
-  margin-top: 18px;
+  text-transform: uppercase;
+  color: var(--wine);
+  padding: 14px 0 9px;
+  border-bottom: 1px solid #d8c6ae;
+  margin-bottom: 10px;
 }
 
-.card {
-  background: white;
-  border: 1.5px solid var(--ink);
-  border-radius: 12px;
-  padding: 24px;
-  margin: 18px 0;
-  box-shadow: 3px 3px 0 var(--ink);
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
-.card-head {
+.menu-item {
   display: flex;
-  gap: 14px;
-  align-items: center;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px 10px;
+  background: #fffaf1;
+  border: 1px solid #e1d4c3;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.menu-item:hover {
+  border-color: var(--gold);
+}
+
+.menu-item:has(input:checked) {
+  background: #f4e5df;
+  border-color: var(--wine);
+}
+
+.menu-item input {
+  accent-color: var(--wine);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin: 1px 0 0;
+  cursor: pointer;
+}
+
+.selection-count {
+  margin-top: 13px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--wine);
+  font-weight: 700;
+}
+
+/* SUBMIT */
+
+.submit-area {
+  margin-top: 32px;
+  padding-top: 25px;
+  border-top: 1px solid #d9c8b3;
+  text-align: center;
+}
+
+.submit-area p {
+  color: #79695e;
+  font-size: 12px;
+  line-height: 1.7;
   margin-bottom: 18px;
 }
 
-.number {
-  background: var(--accent);
-  width: 35px;
-  height: 35px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--ink);
-  border-radius: 50%;
-  font-weight: 800;
-}
-
-h2 {
-  font-size: 24px;
-  margin: 0;
-}
-
-.desc {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 3px 0 0;
-}
-
-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .5px;
-  margin-bottom: 9px;
-}
-
-input, select {
-  width: 100%;
-  padding: 15px;
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  background: #fafaf7;
-  color: var(--ink);
-  font: inherit;
-  font-size: 16px;
-  outline: none;
-}
-
-input:focus, select:focus {
-  border-color: #718600;
-  box-shadow: 0 0 0 3px var(--accent);
-}
-
-input::placeholder { color: #999; }
-
-.help {
-  margin-top: 14px;
-  padding: 14px;
-  background: #f3f4ed;
-  border-radius: 6px;
-  font-size: 13px;
-  display: none;
-}
-
-.help.active { display: block; }
-
-.help strong {
-  display: block;
-  margin-bottom: 5px;
-}
-
-.help .measurement {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 5px 0;
-  border-bottom: 1px dashed #d5d7c9;
-}
-
-.help .measurement:last-child { border: none; }
-
-.help .measurement span:last-child {
-  font-weight: 800;
-  text-align: right;
-}
-
-.note {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 12px;
-}
-
 button {
+  background: var(--wine);
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  padding: 16px 35px;
   width: 100%;
-  padding: 20px;
-  background: var(--accent);
-  border: 2px solid var(--ink);
-  border-radius: 8px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 19px;
+  border-radius: 4px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
   font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 4px 4px 0 var(--ink);
-  transition: .15s;
+  transition: .2s;
 }
 
 button:hover {
-  background: #d8f34a;
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--ink);
+  background: var(--wine-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(57,19,29,.2);
 }
 
 button:disabled {
   opacity: .6;
   cursor: wait;
+  transform: none;
 }
 
-.footer-note {
-  text-align: center;
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 22px;
-}
-
-#error {
+.error {
   display: none;
-  background: #ffe0e0;
-  border: 1px solid #c44;
-  padding: 15px;
-  border-radius: 6px;
-  margin-top: 20px;
+  background: #f8dddd;
+  color: #8b2020;
+  padding: 13px;
+  border-radius: 4px;
   font-size: 13px;
+  margin-top: 15px;
 }
 
-#success {
+/* THANK YOU */
+
+.thank-you {
   display: none;
   text-align: center;
-  padding: 65px 10px;
+  padding: 55px 30px 65px;
 }
 
-#success .big {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 90px;
-  font-weight: 700;
-  line-height: 1;
+.thank-you .star {
+  font-size: 42px;
+  color: var(--gold);
 }
 
-#success h2 {
-  font-size: 48px;
-  line-height: 1.05;
-  margin: 25px 0;
+.thank-you h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--wine);
+  font-size: 34px;
+  margin: 15px 0;
 }
 
-.success-stamp {
-  display: inline-block;
-  background: var(--accent);
-  border: 3px solid var(--ink);
-  padding: 12px 20px;
-  font-weight: 800;
-  transform: rotate(-5deg);
-  margin: 25px;
+.thank-you p {
+  color: #79695e;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 400px;
+  margin: auto;
 }
 
-footer {
-  border-top: 1px solid var(--border);
-  padding: 25px;
+.footer {
+  background: #eee2d0;
   text-align: center;
-  font-size: 11px;
-  color: var(--muted);
+  padding: 19px;
+  color: #8a7563;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-top: 1px solid #ddcbb5;
 }
 
-footer a { color: inherit; }
+/* MOBILE */
 
-@media(max-width: 480px) {
-  .card { padding: 19px; }
-  main { padding-top: 30px; }
+@media (max-width: 550px) {
+  body {
+    padding: 10px;
+  }
+
+  .content {
+    padding: 25px 18px 30px;
+  }
+
+  .header {
+    padding: 38px 18px 30px;
+  }
+
+  .header h1 {
+    font-size: 34px;
+  }
+
+  .header::before { left: 12px; }
+  .header::after { right: 12px; }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 19px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <span>DEPARTEMENTET FOR BEKLÆDNING</span>
-  <span class="stamp">TOP SECRET-ish</span>
-</header>
+<div class="page">
 
-<main>
+  <header class="header">
+    <div class="eyebrow">Den årlige · Højtidelige · Afstemning</div>
 
-<div id="formArea">
+    <h1>Den Store<br>Julefrokost</h1>
 
-  <div class="eyebrow">Officielt dokument · Formular 001</div>
+    <p>
+      Vi skal skrive mere ned. En undersøgelse af gastronomiske ambitioner,
+      frivilligt køkkenarbejde og menneskets forhold
+      til øl og smørrebrød.
+    </p>
 
-  <h1>
-    Jeg skal bruge<br>
-    dine <span>mål.</span>
-  </h1>
+    <div class="divider"></div>
+  </header>
 
-  <p class="intro">
-    Du er hermed indkaldt til den officielle tøjinspektion.
-    Formålet er uklart. Dresscoden er endnu mere uklar.
-  </p>
+  <div class="content" id="formContent">
 
-  <div class="hero-art">
-    <div class="big-text">
-      PASSER<br>
-      DET MON?
+    <div class="intro">
+      Før vi kan samles om årets vigtigste begivenhed,
+      skal vi have afklaret et par praktiske detaljer.
+      Svar ærligt. Det får konsekvenser.
     </div>
-    <small>OPERATION: BEKLÆDNING</small>
+
+    <form id="juleForm"
+          action="https://formspree.io/f/xdegrwww"
+          method="POST">
+
+      <input type="hidden" name="_subject"
+             value="Ny besvarelse – Den Store Julefrokost">
+
+
+<!-- MADOPGAVE -->
+
+<section class="section">
+
+  <div class="section-heading">
+    <div class="section-number">1</div>
+    <h2>Et vigtigt spørgsmål</h2>
   </div>
 
-  <p class="intro">
-    Udfyld nedenstående så præcist som muligt.
-    Der er forkerte svar og potentielt meget
-    stramme bukser.
-  </p>
+  <div class="menu-intro">
+    <strong>Har du noget imod at passe maden?</strong>
+    <p>
+      Bare rolig. Ingen skal stå og kokkerere, hakke løg
+      eller lege Michelin-kok.
+      Maden er allerede lavet!
+      Den skal bare varmes, så den er klar til servering.
+      Imens kan resten af selskabet drikke øl og bidrage
+      med moralsk opbakning fra sidelinjen.
+    </p>
+  </div>
 
-  <form
-    id="sizeForm"
-    action="https://formspree.io/f/xppqbwql"
-    method="POST"
-  >
+  <div class="options">
 
-    <input
-      type="hidden"
-      name="_subject"
-      value="Ny tøjinspektion modtaget!"
-    >
+    <label class="option">
+      <input type="radio" name="Madlavning"
+             value="Ja – jeg hjælper gerne med at varme maden"
+             required>
+      <span>
+        <strong>Ja, selvfølgelig!</strong>
+        Jeg kan godt finde ud af at tænde en ovn.
+      </span>
+    </label>
 
-    <!-- NAVN -->
+    <label class="option">
+      <input type="radio" name="Madlavning"
+             value="Nej – jeg vil hellere have smørrebrød">
+      <span>
+        <strong>Nej tak.</strong>
+        Jeg foretrækker at bruge mine hænder til at holde en øl.
+      </span>
+    </label>
 
-    <section class="card">
-      <div class="card-head">
-        <div class="number">00</div>
-        <div>
-          <h2>Identificér dig selv</h2>
-          <p class="desc">Jeg skal vide, hvem du er.</p>
-        </div>
-      </div>
+    <label class="option">
+      <input type="radio" name="Madlavning"
+             value="Måske – hvis det ikke kræver for meget">
+      <span>
+        <strong>Måske...</strong>
+        Jeg skal lige høre, hvor avanceret det er at trykke på en ovn.
+      </span>
+    </label>
 
-      <label for="name">Dit navn *</label>
-      <input
-        id="name"
-        name="Navn"
-        type="text"
-        placeholder="F.eks. Dit Fucking Navn"
-        autocomplete="name"
-        maxlength="100"
-        required
-      >
-    </section>
+  </div>
 
-    <!-- OVERDELE -->
+</section>
 
-    <section class="card">
-      <div class="card-head">
-        <div class="number">01</div>
-        <div>
-          <h2>Overdele</h2>
-          <p class="desc">T-shirts, poloer og torso-relaterede beklædningsgenstande.</p>
-        </div>
-      </div>
 
-      <label for="top">Din størrelse *</label>
+      
+<!-- SMØRREBRØD -->
 
-      <select id="top" name="Overdele" required>
-        <option value="">Vælg din størrelse...</option>
-      </select>
+<section class="section">
 
-      <div class="help" id="topHelp" aria-live="polite"></div>
+  <div class="section-heading">
+    <div class="section-number">2</div>
+    <h2>Hvad skal vi spise?</h2>
+  </div>
 
-      <p class="note">
-        Baseret på Tøjekspertens guide til T-shirts og poloer.
-        Brystmål måles rundt om brystet.
-      </p>
-    </section>
+  <div class="menu-intro">
+    <strong>Hvis vi dropper køkkentjansen...</strong>
+    <p>
+      Så bestiller vi smørrebrød i stedet.
+      Sæt kryds ved alt det, du kunne tænke dig.
+      Der er ingen øvre grænse for grådighed,
+      og vi dømmer ingen for deres valg.
+    </p>
+  </div>
 
-    <!-- SKJORTER -->
+  <div class="menu-grid">
 
-    <section class="card">
-      <div class="card-head">
-        <div class="number">02</div>
-        <div>
-          <h2>Skjorter</h2>
-          <p class="desc">Hvor meget plads kræver din hals? ... Ved ikke hvad fuck den snakker om ... bare skriv din skjorte størrelse</p>
-        </div>
-      </div>
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Kamsteg med rødkål">
+      <span>Kamsteg med rødkål</span>
+    </label>
 
-      <label for="shirt">Din skjortestørrelse *</label>
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Roastbeef med ristede løg og remoulade">
+      <span>Roastbeef med ristede løg og remoulade</span>
+    </label>
 
-      <select id="shirt" name="Skjorter" required>
-        <option value="">Vælg din størrelse...</option>
-      </select>
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Dyrlægens natmad">
+      <span>Dyrlægens natmad</span>
+    </label>
 
-      <div class="help" id="shirtHelp" aria-live="polite"></div>
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Fiskefilet med rejer, remoulade og citron">
+      <span>Fiskefilet med rejer, remoulade og citron</span>
+    </label>
 
-      <p class="note">
-        Kravemålet er halsens omkreds i centimeter.
-        Mål nederst på halsen uden at stramme målebåndet.
-      </p>
-    </section>
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Æg & rejer med mayonnaise og Cavi-Art">
+      <span>Æg & rejer med mayonnaise og Cavi-Art</span>
+    </label>
 
-    <!-- BLAZERE -->
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Rullepølse med løg">
+      <span>Rullepølse med løg</span>
+    </label>
 
-    <section class="card">
-      <div class="card-head">
-        <div class="number">03</div>
-        <div>
-          <h2>Blazere</h2>
-          <p class="desc">Til når du skal ligne en mand med styr på sin pension.</p>
-        </div>
-      </div>
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Hamburgerryg med italiensk salat">
+      <span>Hamburgerryg med italiensk salat</span>
+    </label>
 
-      <label for="blazer">Din blazerstørrelse *</label>
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Leverpostej med bacon og surt">
+      <span>Leverpostej med bacon og surt</span>
+    </label>
 
-      <select id="blazer" name="Blazer" required>
-        <option value="">Vælg din størrelse...</option>
-      </select>
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Delikatessens frikadelle, kartoffelsalat og syltede rødløg">
+      <span>Delikatessens frikadelle, kartoffelsalat og syltede rødløg</span>
+    </label>
 
-      <div class="help" id="blazerHelp" aria-live="polite"></div>
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Rørt laks med wasabicreme m. Grana Padano">
+      <span>Rørt laks med wasabicreme m. Grana Padano</span>
+    </label>
 
-      <p class="note">
-        EU-størrelser er vejledende standardstørrelser.
-        Brystmålet er kroppens omkreds, ikke blazerens
-        færdige mål. Pasform kan variere mellem mærker.
-      </p>
-    </section>
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Kartoffelmad med avocadocreme m. Grana Padano og bacon">
+      <span>Kartoffelmad med avocadocreme m. Grana Padano og bacon</span>
+    </label>
 
-    <!-- BUKSER -->
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Roastbeef med bearnaisecreme m. cornichoner og sprøde løg">
+      <span>Roastbeef med bearnaisecreme m. cornichoner og sprøde løg</span>
+    </label>
 
-    <section class="card">
-      <div class="card-head">
-        <div class="number">04</div>
-        <div>
-          <h2>Bukser</h2>
-          <p class="desc">Sandhedens øjeblik. Ingen elastik kan redde dig her.</p>
-        </div>
-      </div>
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Rørt hønsesalat med syltede rødløg m. kapers og bacon">
+      <span>Rørt hønsesalat med syltede rødløg m. kapers og bacon</span>
+    </label>
 
-      <label for="pants">Livvidde i tommer *</label>
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Æggesalat med cornichoner">
+      <span>Æggesalat med cornichoner</span>
+    </label>
 
-      <select id="pants" name="Bukser - Livvidde" required>
-        <option value="">Vælg din livvidde...</option>
-      </select>
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Kartoffelmad med avocadocreme, sprøde løg og aioli">
+      <span>Kartoffelmad med avocadocreme, sprøde løg og aioli</span>
+    </label>
 
-      <div class="help" id="pantsHelp" aria-live="polite"></div>
+    <label class="menu-item">
+      <input type="checkbox" name="Smørrebrød"
+             value="Avocado med paprikahummus m. revet ost og sprøde løg">
+      <span>Avocado med paprikahummus m. revet ost og sprøde løg</span>
+    </label>
 
-      <p class="note">
-        W angiver livvidden i tommer. EU-størrelser er
-        omtrentlige, da jeans og habitbukser ikke bruger
-        helt samme størrelsessystem.
-      </p>
+  </div>
 
-      <div style="margin-top:22px">
-        <label for="length">Benlængde *</label>
+  <div class="selection-count">
+    <span id="selectedCount">0</span> stykker smørrebrød valgt
+  </div>
 
-        <select id="length" name="Bukser - Benlængde" required>
-          <option value="">Vælg din benlængde...</option>
-          <option value="L28">L28 – ca. 71 cm</option>
-          <option value="L30">L30 – ca. 76 cm</option>
-          <option value="L32">L32 – ca. 81 cm</option>
-          <option value="L34">L34 – ca. 86 cm</option>
-          <option value="L36">L36 – ca. 91 cm</option>
-          <option value="L38">L38 – ca. 97 cm</option>
-        </select>
+</section>
 
-        <p class="note">
-          Benlængden måles fra skridtet og ned langs
-          indersiden af benet til buksebenets afslutning.
-          L står for længde i tommer.
+
+      <!-- SUBMIT -->
+
+      <div class="submit-area">
+
+        <p>
+          Når du trykker på knappen, er din besvarelse registreret.
+          Dine svar kan få direkte indflydelse på, om du skal
+          stå i køkkenet eller sidde med en roastbeef.
         </p>
+
+        <button type="submit" id="submitButton">
+          Gem / Send min besvarelse
+        </button>
+
+        <div class="error" id="errorMessage">
+          Noget gik galt. Prøv venligst igen om lidt.
+        </div>
+
       </div>
-    </section>
 
-    <!-- SEND -->
+    </form>
 
-    <div style="margin-top:35px">
+  </div>
 
-      <button type="submit" id="submitBtn">
-        GEM MINE HEMMELIGE MÅL →
-      </button>
+  <!-- TAKKESIDE -->
 
-      <div id="error" role="alert"></div>
+ 
+<div class="thank-you" id="thankYou">
 
-      <p class="footer-note">
-        Ved at trykke send accepterer du, at dine
-        tøjstørrelser bliver videregivet til den
-        selvudnævnte beklædningsansvarlige.
-      </p>
+  <div class="star">✦</div>
 
-    </div>
-
-  </form>
-
-</div>
-
-<!-- SUCCESS -->
-
-<div id="success" role="status">
-
-  <div class="big">OK!</div>
-
-  <div class="eyebrow">Mission accomplished</div>
-
-  <h2>
-    Du er nu officielt<br>
-    blevet målt.
-  </h2>
-
-  <p id="successName"></p>
+  <h2>Sådan, din slyngel!</h2>
 
   <p>
-    Dine dybt fortrolige kropsdimensioner
-    er blevet sendt til hovedkontoret.
+    Din besvarelse er modtaget og arkiveret
+    i julefrokostens officielle protokol.
+    <br><br>
+    Vi ses til øl, mad og tvivlsomme beslutninger.
+    <br><br>
+    <strong>Glædelig julefrokost!</strong>
   </p>
 
-  <div class="success-stamp">
-    GODKENDT AF TØJMINISTERIET
+  <div style="
+    margin-top: 30px;
+    padding: 22px;
+    background: #eee2d0;
+    border: 1px solid #c9a45b;
+    border-radius: 4px;
+  ">
+    <strong style="
+      display: block;
+      color: #641e2c;
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      margin-bottom: 10px;
+    ">
+      Og hey, én ting mere...
+    </strong>
+
+    <p style="margin-bottom: 15px;">
+      Hvis du ikke allerede har tjekket det her ud,
+      så er det måske på tide.
+      Vi har trods alt en julefrokost at forberede!
+    </p>
+
+    <a
+      href="https://vibe-reel-river.lovable.app"
+      target="_blank"
+      rel="noopener noreferrer"
+      style="
+        display: inline-block;
+        background: #641e2c;
+        color: #e6cb8d;
+        padding: 13px 22px;
+        border: 1px solid #c9a45b;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      "
+    >
+      Tjek det ud her
+    </a>
   </div>
-
-  <p class="note">
-    Du kan nu lukke siden og fortsætte dit liv,
-    som om intet var hændt.
-  </p>
 
 </div>
 
-</main>
 
-<footer>
-  DEN OFFICIELLE TØJINSPEKTION™ · EST. 2026
-  <br><br>
-  Størrelsesdata inspireret af
-  <a
-    href="https://www.toejeksperten.dk/stoerrelsesguide"
-    target="_blank"
-    rel="noopener noreferrer"
-  >Tøjekspertens størrelsesguide</a>.
-  <br>
-  Ikke officielt tilknyttet Tøjeksperten.
-</footer>
+  <footer class="footer">
+    Udarbejdet med kærlighed · Øl · Og begrænset ansvar
+  </footer>
+
+</div>
 
 <script>
+const form = document.getElementById('juleForm');
+const button = document.getElementById('submitButton');
+const errorMessage = document.getElementById('errorMessage');
+const thankYou = document.getElementById('thankYou');
+const formContent = document.getElementById('formContent');
 
-/* =========================================
-   STØRRELSESDATA
-   ========================================= */
+const checkboxes = document.querySelectorAll(
+  'input[name="Smørrebrød"]'
+);
 
-/*
-  Overdele, skjorter og jeans:
-  Vejledende størrelsestabeller inspireret
-  af Tøjekspertens størrelsesguide.
+const selectedCount = document.getElementById('selectedCount');
 
-  Blazere:
-  Vejledende EU-standardstørrelser.
+// Opdater antal valgte smørrebrød
 
-  EU-konvertering for jeans:
-  Omtrentlig reference, ikke en eksakt
-  omregning mellem to størrelsessystemer.
-*/
+checkboxes.forEach(checkbox => {
+  checkbox.addEventListener('change', () => {
+    const count = document.querySelectorAll(
+      'input[name="Smørrebrød"]:checked'
+    ).length;
 
-const sizes = {
-
-  top: [
-    ["S", "91–96 cm", "66–67 cm"],
-    ["M", "96–101 cm", "68–69 cm"],
-    ["L", "101–106 cm", "70–71 cm"],
-    ["XL", "106–111 cm", "72–73 cm"],
-    ["2XL", "111–116 cm", "74–75 cm"],
-    ["3XL", "118–124 cm", "76–77 cm"],
-    ["4XL", "124–132 cm", "78–79 cm"]
-  ],
-
-  shirt: [
-    ["S", "37–38 cm", "92–98 cm"],
-    ["M", "39–40 cm", "98–104 cm"],
-    ["L", "41–42 cm", "104–108 cm"],
-    ["XL", "43–44 cm", "108–114 cm"],
-    ["2XL", "45–46 cm", "114–120 cm"],
-    ["3XL", "47–48 cm", "120–128 cm"],
-    ["4XL", "49–50 cm", "128–136 cm"]
-  ],
-
-  blazer: [
-    ["EU 42", "XXS", "82–85 cm"],
-    ["EU 44", "XS", "86–89 cm"],
-    ["EU 46", "S", "90–93 cm"],
-    ["EU 48", "M", "94–97 cm"],
-    ["EU 50", "M/L", "98–101 cm"],
-    ["EU 52", "L", "102–105 cm"],
-    ["EU 54", "XL", "106–109 cm"],
-    ["EU 56", "2XL", "110–113 cm"],
-    ["EU 58", "2XL/3XL", "114–117 cm"],
-    ["EU 60", "3XL", "118–121 cm"],
-    ["EU 62", "4XL", "122–125 cm"],
-    ["EU 64", "4XL/5XL", "126–129 cm"],
-    ["EU 66", "5XL", "130–133 cm"],
-    ["EU 68", "6XL", "134–137 cm"]
-  ],
-
-  pants: [
-    ["W27", "68 cm", "XXS", "ca. EU 42"],
-    ["W28", "71 cm", "XS", "ca. EU 44"],
-    ["W29", "74 cm", "S", "ca. EU 44–46"],
-    ["W30", "76 cm", "S", "ca. EU 46"],
-    ["W31", "79 cm", "M", "ca. EU 46–48"],
-    ["W32", "82 cm", "M", "ca. EU 48"],
-    ["W33", "84 cm", "M", "ca. EU 48–50"],
-    ["W34", "86 cm", "L", "ca. EU 50"],
-    ["W35", "89 cm", "L", "ca. EU 50–52"],
-    ["W36", "91 cm", "XL", "ca. EU 52"],
-    ["W38", "97 cm", "XL", "ca. EU 54–56"],
-    ["W40", "102 cm", "2XL", "ca. EU 56–58"],
-    ["W42", "106 cm", "2XL", "ca. EU 58–60"],
-    ["W44", "112 cm", "3XL", "ca. EU 62"],
-    ["W46", "117 cm", "3XL", "ca. EU 64"],
-    ["W48", "122 cm", "4XL", "ca. EU 66"],
-    ["W50", "127 cm", "4XL", "ca. EU 68"],
-    ["W52", "132 cm", "5XL", "ca. EU 70"],
-    ["W54", "137 cm", "6XL", "ca. EU 72"]
-  ]
-
-};
-
-
-/* =========================================
-   HJÆLPETEKSTER
-   ========================================= */
-
-const configurations = {
-
-  top: {
-    labels: ["Brystmål", "Ryglængde"],
-    title: "Din overdel svarer cirka til:"
-  },
-
-  shirt: {
-    labels: ["Kravemål / nakke", "Brystmål"],
-    title: "Din skjortestørrelse svarer til:"
-  },
-
-  blazer: {
-    labels: ["Bogstavstørrelse", "Brystmål"],
-    title: "Din blazerstørrelse svarer cirka til:"
-  },
-
-  pants: {
-    labels: [
-      "Livvidde",
-      "Bogstavstørrelse",
-      "EU-reference"
-    ],
-    title: "Din buksestørrelse svarer cirka til:"
-  }
-
-};
-
-
-/* =========================================
-   OPBYG DROPDOWNS AUTOMATISK
-   ========================================= */
-
-Object.keys(sizes).forEach(function(category) {
-
-  const select = document.getElementById(category);
-  const help = document.getElementById(category + "Help");
-  const config = configurations[category];
-
-  sizes[category].forEach(function(item) {
-
-    const option = document.createElement("option");
-
-    option.value = item[0];
-    option.textContent = item[0];
-
-    if (category === "shirt") {
-      option.textContent += " · Krave " + item[1];
-    }
-
-    if (category === "blazer") {
-      option.textContent += " · " + item[1];
-    }
-
-    if (category === "pants") {
-      option.textContent += " · " + item[1];
-    }
-
-    select.appendChild(option);
-
+    selectedCount.textContent = count;
   });
-
-  select.addEventListener("change", function() {
-
-    const selected = sizes[category].find(
-      item => item[0] === select.value
-    );
-
-    if (!selected) {
-      help.classList.remove("active");
-      help.replaceChildren();
-      return;
-    }
-
-    help.replaceChildren();
-
-    const heading = document.createElement("strong");
-    heading.textContent = config.title;
-    help.appendChild(heading);
-
-    config.labels.forEach(function(label, index) {
-
-      const row = document.createElement("div");
-      row.className = "measurement";
-
-      const left = document.createElement("span");
-      left.textContent = label;
-
-      const right = document.createElement("span");
-      right.textContent = selected[index + 1];
-
-      row.appendChild(left);
-      row.appendChild(right);
-      help.appendChild(row);
-
-    });
-
-    help.classList.add("active");
-
-  });
-
 });
 
+// Send til Formspree
 
-/* =========================================
-   FORMSPREE AJAX
-   ========================================= */
-
-const form = document.getElementById("sizeForm");
-const submitBtn = document.getElementById("submitBtn");
-const errorBox = document.getElementById("error");
-
-form.addEventListener("submit", async function(event) {
-
+form.addEventListener('submit', async function(event) {
   event.preventDefault();
 
-  if (!form.reportValidity()) return;
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = "SENDER TIL HOVEDKONTORET...";
-
-  errorBox.style.display = "none";
-
-  const formData = new FormData(form);
-
-  const personName = formData.get("Navn").trim();
-
-  // Tilføj en samlet oversigt til Formspree-mailen.
-  formData.append(
-    "Samlet oversigt",
-    [
-      "NAVN: " + personName,
-      "OVERDELE: " + formData.get("Overdele"),
-      "SKJORTE: " + formData.get("Skjorter"),
-      "BLAZER: " + formData.get("Blazer"),
-      "BUKSER - LIVVIDDE: " + formData.get("Bukser - Livvidde"),
-      "BUKSER - BENLÆNGDE: " + formData.get("Bukser - Benlængde")
-    ].join("\n")
-  );
+  errorMessage.style.display = 'none';
+  button.disabled = true;
+  button.textContent = 'Sender din besvarelse...';
 
   try {
-
     const response = await fetch(form.action, {
-      method: "POST",
-      body: formData,
+      method: 'POST',
+      body: new FormData(form),
       headers: {
-        "Accept": "application/json"
+        'Accept': 'application/json'
       }
     });
 
     if (response.ok) {
-
-      document.getElementById("formArea").style.display = "none";
-
-      const success = document.getElementById("success");
-      success.style.display = "block";
-
-      document.getElementById("successName").textContent =
-        personName + ", din indsendelse er registreret.";
-
-      form.reset();
+      formContent.style.display = 'none';
+      thankYou.style.display = 'block';
 
       window.scrollTo({
         top: 0,
-        behavior: "smooth"
+        behavior: 'smooth'
       });
 
     } else {
-
-      const data = await response.json().catch(() => ({}));
-
-      let message = "Noget gik galt. Prøv venligst igen.";
-
-      if (data.errors && data.errors.length) {
-        message = data.errors
-          .map(error => error.message)
-          .join(" ");
-      }
-
-      throw new Error(message);
-
+      throw new Error('Formspree fejl');
     }
 
   } catch (error) {
-
-    errorBox.textContent =
-      "HOVEDKONTORET MELDER FEJL: " + error.message;
-
-    errorBox.style.display = "block";
-
-    submitBtn.disabled = false;
-    submitBtn.textContent = "PRØV IGEN →";
-
+    errorMessage.style.display = 'block';
+    button.disabled = false;
+    button.textContent = 'Gem / Send min besvarelse';
   }
-
 });
-
 </script>
 
 </body>
